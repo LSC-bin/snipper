@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>r/Snipper – 개발자용 코드 스니펫 커뮤니티 SNS</title>
+  <meta name="description" content="깨끗하고 실용적인 프론트엔드 코드 스니펫을 공유하고 피드백을 주고받는 개발자 전용 Reddit 스타일 커뮤니티 공간입니다.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <a href="#" class="logo" id="logoLink">
+          <div class="logo-dot"></div>
+          <span>r/Snipper</span>
+        </a>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">메뉴</div>
+        <ul class="sidebar-nav-list">
+          <li><span class="sidebar-nav-item" data-target="generatorView">CSS 생성 도구</span></li>
+          <li><span class="sidebar-nav-item" data-target="submitView">새 스니펫 포스팅</span></li>
+        </ul>
+
+        <div class="nav-section-title">주제별 카테고리</div>
+        <ul class="sidebar-nav-list" id="sidebarCategoryList">
+          <li><span class="sidebar-nav-item" data-target="homeView" data-category="코드 공유">코드 공유</span></li>
+          <li><span class="sidebar-nav-item" data-target="homeView" data-category="팁 & 강좌">팁 & 강좌</span></li>
+          <li><span class="sidebar-nav-item" data-target="homeView" data-category="질문 & 답변">질문 & 답변</span></li>
+          <li><span class="sidebar-nav-item" data-target="homeView" data-category="자유 토론">자유 토론</span></li>
+        </ul>
+      </nav>
+
+      <!-- User Profile Card on Sidebar -->
+      <div class="sidebar-user-card" id="sidebarUserCard">
+        <div class="user-avatar-initial" style="background-color: var(--accent-primary); color: #ffffff; width: 32px; height: 32px; font-size: 13px;">G</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-username">u/guest_coder</div>
+          <div class="sidebar-user-badge">Karma 154</div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="themeToggle" aria-label="테마 전환">
+          <!-- Sun Icon (shown in dark theme) -->
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <!-- Moon Icon (shown in light theme) -->
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        <span class="theme-label">화면 테마</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="content-wrapper">
+      <!-- Top Bar -->
+      <header class="top-bar">
+        
+        <!-- Search Bar in Top Bar -->
+        <div class="search-bar-container top-search">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" class="search-input" id="feedSearch" placeholder="키워드나 태그로 게시물 검색...">
+        </div>
+
+        <div class="top-bar-actions">
+          <button class="btn-submit-nav" id="navSubmitBtn">새 스니펫 올리기</button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main>
+        
+        <!-- 1. HOME VIEW -->
+        <section id="homeView" class="view-section active">
+          <!-- Main Feed Layout (Left Posts Feed, Right Sidebar Info) -->
+          <div class="feed-layout">
+            <!-- Left Side: Posts -->
+            <div class="feed-posts-column">
+              <!-- Reddit-style Quick Post Box -->
+              <div class="quick-post-bar" id="quickPostBar">
+                <div class="user-avatar-initial" style="background-color: var(--accent-primary); color: #ffffff; width: 32px; height: 32px; font-size: 13px;">G</div>
+                <input type="text" class="quick-post-input" placeholder="u/guest_coder님, 무슨 코드를 공유하고 싶으신가요? (클릭하여 포스팅)" readonly>
+                <button class="quick-post-btn" aria-label="코드 공유">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 2 18 2 18 6 6 6 6 2"></polygon><rect x="3" y="6" width="18" height="16" rx="2"></rect><line x1="10" y1="12" x2="14" y2="12"></line></svg>
+                </button>
+              </div>
+
+
+              <!-- Recommended Posts Header -->
+              <section class="featured-section">
+                <div class="section-header" style="margin-bottom: 12px; padding-bottom: 6px;">
+                  <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                    <div class="feed-sort-tabs" data-view="home">
+                      <button class="sort-tab-btn active" data-sort="hot">🔥 인기순</button>
+                      <button class="sort-tab-btn" data-sort="new">⏱️ 최신순</button>
+                    </div>
+                    <div class="results-count" id="feedResultsCount">총 0개의 게시물</div>
+                  </div>
+                </div>
+                <!-- Stacked list layout instead of grid to feel like Reddit feeds -->
+                <div class="posts-list-stack" id="homeFeedGrid">
+                  <!-- Populated dynamically via app.js -->
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="feedEmptyState" style="display: none; margin-top: 24px;">
+                  <h3>게시물이 발견되지 않았습니다</h3>
+                  <p>검색어를 조정하거나 다른 카테고리를 선택해 보세요. 직접 첫 번째 포스팅을 남겨보실 수도 있습니다!</p>
+                  <button class="btn-primary" id="emptyStateSubmitBtn">새 스니펫 올리기</button>
+                </div>
+              </section>
+            </div>
+
+            <!-- Right Side: Community Info Widget -->
+            <div class="feed-info-column">
+              <div class="info-widget">
+                <div class="widget-header">r/Snipper 정보</div>
+                <div class="widget-body">
+                  <p class="widget-desc">개발자들이 순수 사람의 힘으로만 기여하는 코드 공유 소셜 네트워크입니다. 유용한 코드에 Upvote를 눌러 추천해 주세요.</p>
+                  
+                  <div class="widget-stats">
+                    <div class="w-stat">
+                      <div class="w-stat-num">54.2k</div>
+                      <div class="w-stat-label">멤버 수</div>
+                    </div>
+                    <div class="w-stat">
+                      <div class="w-stat-num" id="statsCount">5</div>
+                      <div class="w-stat-label">게시물 수</div>
+                    </div>
+                    <div class="w-stat">
+                      <div class="w-stat-num" id="statsUserCount">0</div>
+                      <div class="w-stat-label">기여한 멤버</div>
+                    </div>
+                  </div>
+
+                  <div class="widget-rules">
+                    <div class="rule-item">1. AI 클리셰 디자인 게시 금지</div>
+                    <div class="rule-item">2. 오직 복사 가능한 실용 코드만</div>
+                    <div class="rule-item">3. 댓글을 통한 생산적 피드백</div>
+                  </div>
+
+                  <button class="btn-primary w-100" id="widgetCreateBtn">스니펫 포스팅하기</button>
+                </div>
+              </div>
+
+              <!-- Top Creators Widget -->
+              <div class="info-widget creator-widget">
+                <div class="widget-header">🏆 인기 기여자 (Top Creators)</div>
+                <div class="widget-body" style="padding: 12px 16px;">
+                  <div class="creator-list">
+                    <div class="creator-item">
+                      <div class="creator-left">
+                        <div class="user-avatar-initial" style="background-color: #3b82f6; color: #ffffff; width: 24px; height: 24px; font-size: 10px;">S</div>
+                        <div class="creator-info">
+                          <span class="creator-name">u/sys_admin</span>
+                          <span class="creator-karma">Karma 1.2k</span>
+                        </div>
+                      </div>
+                      <button class="btn-follow" data-user="sys_admin">팔로우</button>
+                    </div>
+                    <div class="creator-item">
+                      <div class="creator-left">
+                        <div class="user-avatar-initial" style="background-color: #10b981; color: #ffffff; width: 24px; height: 24px; font-size: 10px;">P</div>
+                        <div class="creator-info">
+                          <span class="creator-name">u/py_crawler</span>
+                          <span class="creator-karma">Karma 840</span>
+                        </div>
+                      </div>
+                      <button class="btn-follow" data-user="py_crawler">팔로우</button>
+                    </div>
+                    <div class="creator-item">
+                      <div class="creator-left">
+                        <div class="user-avatar-initial" style="background-color: #f59e0b; color: #ffffff; width: 24px; height: 24px; font-size: 10px;">D</div>
+                        <div class="creator-info">
+                          <span class="creator-name">u/db_master</span>
+                          <span class="creator-karma">Karma 650</span>
+                        </div>
+                      </div>
+                      <button class="btn-follow" data-user="db_master">팔로우</button>
+                    </div>
+                    <div class="creator-item">
+                      <div class="creator-left">
+                        <div class="user-avatar-initial" style="background-color: #8b5cf6; color: #ffffff; width: 24px; height: 24px; font-size: 10px;">R</div>
+                        <div class="creator-info">
+                          <span class="creator-name">u/rustacean</span>
+                          <span class="creator-karma">Karma 420</span>
+                        </div>
+                      </div>
+                      <button class="btn-follow" data-user="rustacean">팔로우</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+
+        <!-- 3. CSS GENERATOR VIEW -->
+        <section id="generatorView" class="view-section">
+          <div class="generator-layout">
+            <!-- Controls Column -->
+            <div class="generator-controls-card">
+              <div class="generator-tabs">
+                <button class="gen-tab-btn active" data-generator="button">버튼 생성기</button>
+                <button class="gen-tab-btn" data-generator="card">카드 생성기</button>
+              </div>
+
+              <!-- Controls for Button -->
+              <div class="controls-section" id="btnControls">
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>세로 패딩 (Padding Y)</span>
+                    <span class="control-val" id="valBtnPaddingY">10px</span>
+                  </div>
+                  <input type="range" class="control-slider" id="btnPaddingY" min="4" max="24" value="10">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>가로 패딩 (Padding X)</span>
+                    <span class="control-val" id="valBtnPaddingX">20px</span>
+                  </div>
+                  <input type="range" class="control-slider" id="btnPaddingX" min="8" max="48" value="20">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>테두리 둥글기 (Border Radius)</span>
+                    <span class="control-val" id="valBtnRadius">6px</span>
+                  </div>
+                  <input type="range" class="control-slider" id="btnRadius" min="0" max="32" value="6">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>테두리 두께 (Border Width)</span>
+                    <span class="control-val" id="valBtnBorderWidth">1px</span>
+                  </div>
+                  <input type="range" class="control-slider" id="btnBorderWidth" min="0" max="6" value="1">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>글꼴 크기 (Font Size)</span>
+                    <span class="control-val" id="valBtnFontSize">14px</span>
+                  </div>
+                  <input type="range" class="control-slider" id="btnFontSize" min="11" max="24" value="14">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>배경 색상 (Background)</span>
+                  </div>
+                  <div class="control-color-row">
+                    <input type="color" class="control-color-picker" id="btnBgColor" value="#0070f3">
+                    <input type="text" class="form-input color-text-input" id="btnBgColorText" value="#0070F3">
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>글자 색상 (Color)</span>
+                  </div>
+                  <div class="control-color-row">
+                    <input type="color" class="control-color-picker" id="btnTextColor" value="#ffffff">
+                    <input type="text" class="form-input color-text-input" id="btnTextColorText" value="#FFFFFF">
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>테두리 색상 (Border Color)</span>
+                  </div>
+                  <div class="control-color-row">
+                    <input type="color" class="control-color-picker" id="btnBorderColor" value="#0070f3">
+                    <input type="text" class="form-input color-text-input" id="btnBorderColorText" value="#0070F3">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Controls for Card -->
+              <div class="controls-section" id="cardControls" style="display: none;">
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>카드 가로 너비 (Card Width)</span>
+                    <span class="control-val" id="valCardWidth">320px</span>
+                  </div>
+                  <input type="range" class="control-slider" id="cardWidth" min="260" max="480" value="320">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>내부 여백 (Padding)</span>
+                    <span class="control-val" id="valCardPadding">24px</span>
+                  </div>
+                  <input type="range" class="control-slider" id="cardPadding" min="12" max="48" value="24">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>테두리 둥글기 (Border Radius)</span>
+                    <span class="control-val" id="valCardRadius">10px</span>
+                  </div>
+                  <input type="range" class="control-slider" id="cardRadius" min="0" max="32" value="10">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>그림자 흐림도 (Shadow Blur)</span>
+                    <span class="control-val" id="valCardShadowBlur">10px</span>
+                  </div>
+                  <input type="range" class="control-slider" id="cardShadowBlur" min="0" max="40" value="10">
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>카드 배경색 (Background)</span>
+                  </div>
+                  <div class="control-color-row">
+                    <input type="color" class="control-color-picker" id="cardBgColor" value="#ffffff">
+                    <input type="text" class="form-input color-text-input" id="cardBgColorText" value="#FFFFFF">
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>대제목 색상 (Heading Color)</span>
+                  </div>
+                  <div class="control-color-row">
+                    <input type="color" class="control-color-picker" id="cardHeadingColor" value="#000000">
+                    <input type="text" class="form-input color-text-input" id="cardHeadingColorText" value="#000000">
+                  </div>
+                </div>
+
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <span>테두리 색상 (Border Color)</span>
+                  </div>
+                  <div class="control-color-row">
+                    <input type="color" class="control-color-picker" id="cardBorderColor" value="#eaeaea">
+                    <input type="text" class="form-input color-text-input" id="cardBorderColorText" value="#EAEAEA">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Preview Column -->
+            <div class="generator-preview-panel">
+              <div class="visual-preview-box">
+                <!-- Button Preview -->
+                <button id="genButtonPreview" class="btn-royal" style="display: inline-flex;">커스텀 버튼</button>
+                
+                <!-- Card Preview -->
+                <div id="genCardPreview" class="info-card" style="display: none;">
+                  <span class="card-badge" style="background-color: rgba(0, 112, 243, 0.1); color: var(--accent-primary);">스니펫</span>
+                  <h3 class="card-title" id="genCardTitle">커스텀 정보 카드</h3>
+                  <p class="card-text" id="genCardText" style="margin-bottom: 20px;">왼쪽의 슬라이더 조절바와 색상 선택기를 사용하여 이 카드의 디자인 요소를 실시간으로 변경해 보세요.</p>
+                  <a href="#" class="card-link" style="color: var(--accent-primary);">자세히 보기 &rarr;</a>
+                </div>
+              </div>
+
+              <!-- Code Outputs -->
+              <div class="code-output-card">
+                <div class="code-output-header">
+                  <span class="code-output-title">HTML 출력</span>
+                  <button class="btn-copy-code" id="btnCopyGenHTML">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    HTML 복사
+                  </button>
+                </div>
+                <pre class="code-output-pre" id="genHTMLCode"></pre>
+              </div>
+
+              <div class="code-output-card">
+                <div class="code-output-header">
+                  <span class="code-output-title">CSS 출력</span>
+                  <button class="btn-copy-code" id="btnCopyGenCSS">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    CSS 복사
+                  </button>
+                </div>
+                <pre class="code-output-pre" id="genCSSCode"></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+
+      </main>
+
+      <!-- Footer -->
+      <footer>
+        <p>r/Snipper &copy; 2026. 개발자들이 Upvote와 댓글로 소통하는 스니펫 SNS 공간입니다. 복사 가능한 코드는 상업용 서비스에도 자유롭게 활용 가능합니다.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Detailed Snippet Modal Overlay (Includes sandboxed preview, code views, AND Reddit Comments Area) -->
+  <div class="modal-backdrop" id="snippetModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <div class="modal-meta-row">
+            <span class="snippet-category" id="modalCategory">UI 컴포넌트</span>
+            <span class="snippet-creator" id="modalCreator">u/sys_admin</span>
+          </div>
+          <h2 class="modal-title" id="modalTitle">스니펫 제목</h2>
+          <p class="modal-desc" id="modalDesc">포스트 설명이 여기에 들어갑니다...</p>
+        </div>
+        <button class="close-modal-btn" id="closeModalBtn" aria-label="닫기">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      
+      <!-- Reddit Style Inner Scroll Wrapper to split previews, code, and comments -->
+      <div class="modal-inner-scroll">
+        <div class="modal-body-top">
+          <!-- Left Pane: Live Preview -->
+          <div class="preview-pane">
+            <div class="pane-header">
+              <span>실시간 인터랙티브 프리뷰</span>
+              <span id="previewStatus" style="font-size: 11px; color: var(--text-muted);">보안 격리 상태</span>
+            </div>
+            <div class="iframe-container">
+              <iframe id="modalPreviewIframe" class="snippet-iframe"></iframe>
+            </div>
+          </div>
+
+          <!-- Right Pane: Code Viewer -->
+          <div class="code-pane">
+            <div class="tabs-container">
+              <div class="code-tabs">
+                <button class="code-tab-btn active" data-tab="html">HTML</button>
+                <button class="code-tab-btn" data-tab="css">CSS</button>
+                <button class="code-tab-btn" data-tab="js">JavaScript</button>
+              </div>
+              <button class="btn-copy-code" id="btnCopySnippetCode">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                코드 복사
+              </button>
+            </div>
+            
+            <div class="code-viewer-wrapper">
+              <pre class="code-pre" id="modalCodeDisplay"></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Pane: Comments Section -->
+        <div class="modal-comments-section">
+          <h3 class="comments-section-title" id="modalCommentsTitle">댓글 0개</h3>
+          
+          <!-- New Comment Input form -->
+          <form class="comment-input-form" id="modalCommentForm">
+            <div class="comment-user-row">
+              <span class="user-avatar-initial" id="currentUserAvatar">U</span>
+              <input type="text" class="form-input comment-user-name-input" id="commentAuthor" placeholder="작성자 닉네임" value="u/guest_coder" required>
+            </div>
+            <textarea class="form-textarea comment-textarea" id="commentText" placeholder="이 스니펫에 대한 피드백이나 질문을 남겨보세요..." required></textarea>
+            <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
+              <button type="submit" class="btn-primary" style="padding: 6px 12px; font-size: 12px;">댓글 달기</button>
+            </div>
+          </form>
+
+          <!-- Comments Feed -->
+          <div class="comments-list" id="modalCommentsList">
+            <!-- Populated dynamically via app.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Snippet Modal Overlay -->
+  <div class="modal-backdrop" id="submitModal">
+    <div class="modal-content submit-modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">스니펫 게시물 작성하기</h2>
+          <p class="modal-desc" style="margin-top: 4px; font-size: 12px; color: var(--text-secondary);">개발자 커뮤니티에 유용한 프론트엔드 코드를 소개합니다. 등록된 컴포넌트는 피드 상단에 배치되며 멤버들의 평가를 받습니다.</p>
+        </div>
+        <button class="close-modal-btn" id="closeSubmitModalBtn" aria-label="닫기" type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      
+      <div class="submit-split-layout">
+        <!-- Left Column: Preview or General Code Editor -->
+        <div class="submit-left-pane">
+          <!-- Live Preview (shown for HTML/CSS/JS) -->
+          <div class="preview-pane submit-preview-pane">
+            <div class="iframe-container">
+              <iframe id="submitPreviewIframe" class="snippet-iframe"></iframe>
+            </div>
+          </div>
+          
+          <!-- General Code / Content Editor (shown for Python, Rust, etc.) -->
+          <div id="generalEditorFields" class="hidden">
+            <div class="form-group">
+              <span id="generalCodeLabel" style="display: none;"></span>
+              <div class="editor-container">
+                <pre class="highlight-overlay" id="submitGeneralCodeHighlight" aria-hidden="true"></pre>
+                <textarea form="submitSnippetForm" class="form-textarea code-editor-field submit-general-textarea" id="submitGeneralCode" placeholder="여기에 코드나 토론 글 내용을 입력하세요..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right Pane: Form (Scrollable) -->
+        <div class="submit-form-pane">
+          <form class="submit-form" id="submitSnippetForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="submitTitle" class="form-label">포스트 제목 *</label>
+                <input type="text" class="form-input" id="submitTitle" placeholder="예: BeautifulSoup 활용 뉴스 크롤러" required>
+              </div>
+              <div class="form-group">
+                <label for="submitCategory" class="form-label">카테고리 *</label>
+                <select class="form-select" id="submitCategory" required>
+                  <option value="코드 공유">코드 공유</option>
+                  <option value="팁 & 강좌">팁 & 강좌</option>
+                  <option value="질문 & 답변">질문 & 답변</option>
+                  <option value="자유 토론">자유 토론</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="submitLanguage" class="form-label">언어/종류 *</label>
+                <select class="form-select" id="submitLanguage" required>
+                  <option value="HTML/CSS/JS">HTML/CSS/JS</option>
+                  <option value="Python">Python</option>
+                  <option value="Rust">Rust</option>
+                  <option value="SQL">SQL</option>
+                  <option value="Go">Go</option>
+                  <option value="C++">C++</option>
+                  <option value="텍스트">텍스트 (코드 없음)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="submitCreator" class="form-label">유저 닉네임 *</label>
+                <input type="text" class="form-input" id="submitCreator" placeholder="예: u/dev_ninja" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="submitTags" class="form-label">태그 (쉼표로 구분)</label>
+              <input type="text" class="form-input" id="submitTags" placeholder="예: crawler, news, python">
+            </div>
+
+            <div class="form-group">
+              <label for="submitDesc" class="form-label">포스트 내용 설명 *</label>
+              <input type="text" class="form-input" id="submitDesc" placeholder="이 포스트에 대한 상세 설명이나 질답 배경을 간단히 적어주세요..." required>
+            </div>
+
+            <!-- HTML/CSS/JS Web Editors -->
+            <div id="webEditorFields">
+              <div class="form-group" style="margin-bottom: 16px;">
+                <label for="submitHTML" class="form-label">HTML 코드 *</label>
+                <div class="editor-container">
+                  <pre class="highlight-overlay" id="submitHTMLHighlight" aria-hidden="true"></pre>
+                  <textarea class="form-textarea code-editor-field" id="submitHTML" placeholder="&lt;div class='toggle-switch'&gt;&lt;/div&gt;" required></textarea>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 16px;">
+                <label for="submitCSS" class="form-label">CSS 코드 *</label>
+                <div class="editor-container">
+                  <pre class="highlight-overlay" id="submitCSSHighlight" aria-hidden="true"></pre>
+                  <textarea class="form-textarea code-editor-field" id="submitCSS" placeholder=".toggle-switch { width: 40px; height: 20px; }" required></textarea>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 16px;">
+                <label for="submitJS" class="form-label">JavaScript 코드 (선택)</label>
+                <div class="editor-container">
+                  <pre class="highlight-overlay" id="submitJSHighlight" aria-hidden="true"></pre>
+                  <textarea class="form-textarea code-editor-field" id="submitJS" placeholder="// 필요 시 상호작용 스크립트 작성..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- General Code / Content Editor has been moved to the Left Column -->
+
+            <div style="display: flex; align-items: flex-start; gap: 8px; margin-top: 8px;">
+              <input type="checkbox" id="humanCertified" style="margin-top: 3px;" required>
+              <label for="humanCertified" style="font-size: 12px; color: var(--text-secondary); cursor: pointer;">
+                본 코드는 인공지능이 무작위로 그려내는 로딩 원이나 별빛 아이콘 등의 조잡한 클리셰 없이, 사람이 실용적으로 쓸 수 있게 작성한 깔끔한 코드 기여임을 인증합니다.
+              </label>
+            </div>
+
+            <div class="form-submit-row" style="margin-top: 16px;">
+              <button type="reset" class="btn-secondary">폼 초기화</button>
+              <button type="submit" class="btn-primary">포스트 등록하기</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="snippets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
