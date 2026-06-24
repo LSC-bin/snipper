@@ -52,25 +52,44 @@ for (const lang in syntaxRules) {
   );
 }
 
+const renderIndentGuides = (html) => {
+  if (!html) return '';
+  const lines = html.split('\n');
+  const processedLines = lines.map(line => {
+    const match = line.match(/^( +)/);
+    if (match) {
+      const spaceCount = match[1].length;
+      let guideHtml = '';
+      for (let i = 0; i < spaceCount; i += 2) {
+        if (i + 1 < spaceCount) {
+          guideHtml += '<span class="indent-guide">  </span>';
+        } else {
+          guideHtml += ' ';
+        }
+      }
+      return guideHtml + line.slice(spaceCount);
+    }
+    return line;
+  });
+  return processedLines.join('\n');
+};
+
 export const highlight = (code, lang) => {
   const rules = syntaxRules[lang];
   const search = syntaxSearches[lang];
   
-  if (!rules || !search || !code) return escapeHTML(code);
+  if (!rules || !search || !code) return renderIndentGuides(escapeHTML(code));
   
   const tokens = [];
-  // 1. Replace matched code parts with placeholders
   const placeholderCode = code.replace(search, (match) => {
     const index = tokens.length;
     tokens.push(match);
     return `\x00${index}\x00`;
   });
   
-  // 2. Escape HTML special characters
   const escaped = escapeHTML(placeholderCode);
   
-  // 3. Restore and wrap tokens with syntax highlight spans
-  return escaped.replace(/\x00(\d+)\x00/g, (match, indexStr) => {
+  const restored = escaped.replace(/\x00(\d+)\x00/g, (match, indexStr) => {
     const index = parseInt(indexStr, 10);
     const token = tokens[index];
     const matchedRule = rules.find(r => r.test.test(token));
@@ -80,4 +99,6 @@ export const highlight = (code, lang) => {
     }
     return escapeHTML(token);
   });
+
+  return renderIndentGuides(restored);
 };

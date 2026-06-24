@@ -107,6 +107,7 @@ export default function App() {
   // 모달 제어 상태
   const [activeSnippet, setActiveSnippet] = useState(null);
   const [isSubmitOpen, setIsSubmitOpen] = useState(false);
+  const [prefilledSubmitData, setPrefilledSubmitData] = useState(null);
 
   // 스니펫 상세 조회 핸들러 (History 기록 포함)
   const handleOpenSnippet = (snippet) => {
@@ -805,7 +806,7 @@ export default function App() {
 
           <div className="nav-section-title">Categories</div>
           <ul className="sidebar-nav-list">
-            {['Code Share', 'Tips & Tutorials', 'Q&A', 'Discussions'].map((cat) => (
+            {['General', 'Code Share', 'Tips & Tutorials', 'Q&A', 'Discussions'].map((cat) => (
               <li key={cat}>
                 <span
                   className={`sidebar-nav-item ${
@@ -968,7 +969,7 @@ export default function App() {
         </header>
 
         {/* Main Content Sections */}
-        <main>
+        <main className={currentView === 'generatorView' ? 'generator-wide-layout' : ''}>
           {currentView === 'homeView' ? (
             <section className="view-section active">
               <div className="feed-layout">
@@ -1150,7 +1151,14 @@ export default function App() {
             </section>
           ) : (
             <section className="view-section active">
-              <CssGenerator showToast={showToast} isDark={theme === 'dark'} />
+              <CssGenerator 
+                showToast={showToast} 
+                isDark={theme === 'dark'} 
+                onShare={(data) => {
+                  setPrefilledSubmitData(data);
+                  setIsSubmitOpen(true);
+                }}
+              />
             </section>
           )}
         </main>
@@ -1179,10 +1187,14 @@ export default function App() {
       {/* Submit Snippet Modal */}
       <SubmitModal
         isOpen={isSubmitOpen}
-        onClose={() => setIsSubmitOpen(false)}
+        onClose={() => {
+          setIsSubmitOpen(false);
+          setPrefilledSubmitData(null);
+        }}
         onSubmit={handleSubmitSnippet}
         isDark={theme === 'dark'}
         currentUser={currentUser}
+        initialData={prefilledSubmitData}
       />
 
       {/* Auth Modal */}

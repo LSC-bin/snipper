@@ -12,11 +12,18 @@ export default function CodeEditor({
 }) {
   const textareaRef = useRef(null);
   const highlightOverlayRef = useRef(null);
+  const lineNumbersRef = useRef(null);
 
   const handleScroll = () => {
-    if (textareaRef.current && highlightOverlayRef.current) {
-      highlightOverlayRef.current.scrollTop = textareaRef.current.scrollTop;
-      highlightOverlayRef.current.scrollLeft = textareaRef.current.scrollLeft;
+    if (textareaRef.current) {
+      const scrollTop = textareaRef.current.scrollTop;
+      if (highlightOverlayRef.current) {
+        highlightOverlayRef.current.scrollTop = scrollTop;
+        highlightOverlayRef.current.scrollLeft = textareaRef.current.scrollLeft;
+      }
+      if (lineNumbersRef.current) {
+        lineNumbersRef.current.scrollTop = scrollTop;
+      }
     }
   };
 
@@ -215,8 +222,19 @@ export default function CodeEditor({
 
   const highlightedHtml = highlight(value, lang) + '\n';
 
+  const linesCount = value.split('\n').length || 1;
+
   return (
     <div className="editor-container" style={style}>
+      <div 
+        ref={lineNumbersRef}
+        className="line-numbers-sidebar"
+        aria-hidden="true"
+      >
+        {Array.from({ length: linesCount }, (_, i) => (
+          <div key={i} className="line-number-item">{i + 1}</div>
+        ))}
+      </div>
       <pre 
         ref={highlightOverlayRef}
         className="highlight-overlay" 
